@@ -16,6 +16,7 @@ import type { ShouldStartLoadRequest, WebViewMessageEvent } from 'react-native-w
 import { APP_USER_AGENT_NAME, IN_APP_HOSTS, SITE_HOSTS, WEB_URL } from './src/config';
 import { requestGoogleIdToken } from './src/googleSignIn';
 import { signInThroughWebsite } from './src/webSignIn';
+import { signInWithApple } from 'huza-web-auth';
 
 const GREEN = '#2ec440';
 const DARK = '#0f172a';
@@ -87,6 +88,20 @@ function Shell() {
         const next = `/app-signin/complete?token=${encodeURIComponent(result.sessionToken)}`;
         webView.current?.injectJavaScript(`window.location.assign(${JSON.stringify(next)}); true;`);
       }
+      return;
+    }
+    // iOS: Sign in with Apple, in Apple's own sheet. The page signs in with the result (POST /auth/apple).
+    if (message?.type === 'apple-sign-in' && Platform.OS === 'ios' && !googleBusy.current) {
+      googleBusy.current = true;
+      let reply: string;
+      try {
+        const credential = await signInWithApple();
+        reply = credential ? `credential(${JSON.stringify(credential)})` : 'cancel()';
+      } catch (error) {
+        reply = `fail(${JSON.stringify(error instanceof Error && error.message ? error.message : 'Sign in with Apple failed. Please try again.')})`;
+      }
+      googleBusy.current = false;
+      webView.current?.injectJavaScript(`window.__huzaNativeApple && window.__huzaNativeApple.${reply}; true;`);
       return;
     }
     if (message?.type !== 'google-sign-in' || googleBusy.current) return;
