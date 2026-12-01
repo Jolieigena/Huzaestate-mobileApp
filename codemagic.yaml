@@ -27,6 +27,11 @@ workflows:
         script: cd ios && pod install
       - name: Set up signing
         script: |
+          set -e
+          if [ -z "$CERTIFICATE_PRIVATE_KEY" ]; then
+            echo "CERTIFICATE_PRIVATE_KEY is missing. Add it in this app's Environment variables, in the group 'signing', marked Secret."
+            exit 1
+          fi
           keychain initialize
           app-store-connect fetch-signing-files "com.huzalabs.huzaestate" --type IOS_APP_STORE --create --certificate-key "$CERTIFICATE_PRIVATE_KEY"
           keychain add-certificates
