@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@react-native-google-signin/google-signin": "^16.1.5",
+    "huza-web-auth": "file:modules/huza-web-auth",
     "react": "19.3.0",
     "react-native": "0.88.0",
     "react-native-safe-area-context": "^5.5.2",

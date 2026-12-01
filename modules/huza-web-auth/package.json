@@ -1,0 +1,8 @@
+{
+  "name": "huza-web-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opens a web sign-in page in Apple's secure sign-in sheet (ASWebAuthenticationSession) and returns where it finished. iOS only.",
+  "main": "index.js",
+  "license": "UNLICENSED"
+}

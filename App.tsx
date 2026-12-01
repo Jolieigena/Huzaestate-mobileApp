@@ -15,6 +15,7 @@ import { WebView } from 'react-native-webview';
 import type { ShouldStartLoadRequest, WebViewMessageEvent } from 'react-native-webview/lib/WebViewTypes';
 import { APP_USER_AGENT_NAME, IN_APP_HOSTS, SITE_HOSTS, WEB_URL } from './src/config';
 import { requestGoogleIdToken } from './src/googleSignIn';
+import { signInThroughWebsite } from './src/webSignIn';
 
 const GREEN = '#2ec440';
 const DARK = '#0f172a';
@@ -70,10 +71,22 @@ function Shell() {
   // Only HuzaEstate's own pages are listened to, never a payment page or anything else that might be on screen.
   const onMessage = useCallback(async (event: WebViewMessageEvent) => {
     if (!SITE_HOSTS.includes(hostOf(event.nativeEvent.url))) return;
-    let message: { type?: string } | null = null;
+    let message: { type?: string; mode?: string } | null = null;
     try {
       message = JSON.parse(event.nativeEvent.data);
     } catch {
+      return;
+    }
+    // iOS: the Google step runs on the website itself, in Apple's secure sign-in sheet, which hands back a HuzaEstate session;
+    // the app then opens the page that signs it in with that session.
+    if (message?.type === 'google-sign-in-web' && Platform.OS === 'ios' && !googleBusy.current) {
+      googleBusy.current = true;
+      const result = await signInThroughWebsite(message.mode === 'signup' ? 'signup' : 'signin');
+      googleBusy.current = false;
+      if (result.ok) {
+        const next = `/app-signin/complete?token=${encodeURIComponent(result.sessionToken)}`;
+        webView.current?.injectJavaScript(`window.location.assign(${JSON.stringify(next)}); true;`);
+      }
       return;
     }
     if (message?.type !== 'google-sign-in' || googleBusy.current) return;
