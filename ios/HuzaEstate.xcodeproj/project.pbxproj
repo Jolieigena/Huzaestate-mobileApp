@@ -276,6 +276,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.huzalabs.huzaestate";
+				CODE_SIGN_ENTITLEMENTS = HuzaEstate/HuzaEstate.entitlements;
 				PRODUCT_NAME = HuzaEstate;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -305,6 +306,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.huzalabs.huzaestate";
+				CODE_SIGN_ENTITLEMENTS = HuzaEstate/HuzaEstate.entitlements;
 				PRODUCT_NAME = HuzaEstate;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
