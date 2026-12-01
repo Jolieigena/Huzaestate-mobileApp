@@ -6,7 +6,7 @@ import { START_PATH, TARGET } from './target';
 
 /** Shown to the web app in its user agent ("HuzaEstateApp/1.0", plus "HuzaEstateApp-iOS" or "HuzaEstateApp-Android"), so the site can
  *  tell the app and its platform apart. On an iPad the rest of the user agent looks like a Mac, so the platform is named here. */
-export const APP_USER_AGENT_NAME = `HuzaEstateApp/1.0 HuzaEstateApp-${Platform.OS === 'ios' ? 'iOS HuzaEstateWebAuth/1 HuzaEstateAppleAuth/1' : 'Android'}`;
+export const APP_USER_AGENT_NAME = `HuzaEstateApp/1.0 HuzaEstateApp-${Platform.OS === 'ios' ? 'iOS HuzaEstateWebAuth/1' : 'Android'}`;
 
 /** The deployed site, used by release builds. Change this if the public address changes. */
 export const PRODUCTION_URL = 'https://huzaestate.com';
