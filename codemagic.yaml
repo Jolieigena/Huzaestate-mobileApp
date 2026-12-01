@@ -15,7 +15,8 @@ workflows:
         XCODE_WORKSPACE: ios/HuzaEstate.xcworkspace
         XCODE_SCHEME: HuzaEstate
       node: 22
-      xcode: latest
+      # Pinned to the Xcode that built the accepted build 2. Apple requires the iOS 27 SDK (Xcode 27) only from April 2027.
+      xcode: 26.6
       cocoapods: default
     triggering:
       events: []
@@ -40,9 +41,16 @@ workflows:
           echo "Build number: $N"
       - name: Build the app
         script: |
-          xcode-project build-ipa \
+          # On failure, print the end of Xcode's own log: the summary above it does not show the actual error.
+          if ! xcode-project build-ipa \
             --workspace "$CM_BUILD_DIR/$XCODE_WORKSPACE" \
-            --scheme "$XCODE_SCHEME"
+            --scheme "$XCODE_SCHEME"; then
+            echo "----- errors from the Xcode log -----"
+            grep -h -E "error:|The following build commands failed" -A3 /tmp/xcodebuild_logs/*.log | tail -n 80
+            echo "----- end of the Xcode log -----"
+            tail -n 40 /tmp/xcodebuild_logs/*.log
+            exit 1
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
