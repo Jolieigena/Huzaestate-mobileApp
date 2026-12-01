@@ -98,6 +98,8 @@ function Shell() {
         source={{ uri: WEB_URL }}
         style={styles.web}
         applicationNameForUserAgent={APP_USER_AGENT_NAME}
+        // iPad runs this iPhone app too: ask for the mobile version of pages there (otherwise WebKit asks for the desktop one).
+        contentMode="mobile"
         javaScriptEnabled
         domStorageEnabled
         sharedCookiesEnabled

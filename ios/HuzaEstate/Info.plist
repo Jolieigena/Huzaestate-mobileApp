@@ -45,6 +45,14 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>HuzaEstate uses the camera when you choose to take a photo, for example for your profile or a property listing.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>HuzaEstate opens your photo library when you choose photos to upload, for example for your profile or a property listing.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>HuzaEstate uses the microphone only when you choose to record a video for a property listing.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>HuzaEstate uses your location, only when you ask it to, to fill in a delivery address or find property near you.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

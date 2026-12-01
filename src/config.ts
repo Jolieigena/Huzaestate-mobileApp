@@ -1,10 +1,12 @@
+import { Platform } from 'react-native';
 import { START_PATH, TARGET } from './target';
 
 // Where the app loads HuzaEstate from. The app is a native shell around the web app, so the web app is the single source of
 // truth: what ships on the website is what appears in the app, with no copy to keep in step.
 
-/** Shown to the web app in its user agent ("HuzaEstateApp/1.0"), so the site can tell the app apart if it ever needs to. */
-export const APP_USER_AGENT_NAME = 'HuzaEstateApp/1.0';
+/** Shown to the web app in its user agent ("HuzaEstateApp/1.0", plus "HuzaEstateApp-iOS" or "HuzaEstateApp-Android"), so the site can
+ *  tell the app and its platform apart. On an iPad the rest of the user agent looks like a Mac, so the platform is named here. */
+export const APP_USER_AGENT_NAME = `HuzaEstateApp/1.0 HuzaEstateApp-${Platform.OS === 'ios' ? 'iOS' : 'Android'}`;
 
 /** The deployed site, used by release builds. Change this if the public address changes. */
 export const PRODUCTION_URL = 'https://huzaestate.com';
